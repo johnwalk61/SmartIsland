@@ -260,17 +260,17 @@ internal fun TopContributorsCard(
             } else {
                 ContributorChip(
                     contributor = GitHubContributor(
-                        login = "agupta07505",
+                        login = "johnwalk61",
                         avatarUrl = "",
-                        htmlUrl = "https://github.com/agupta07505",
+                        htmlUrl = "https://github.com/johnwalk61",
                         contributions = 100
                     )
                 ) {
                     onContributorClick(
                         GitHubContributor(
-                            login = "agupta07505",
+                            login = "johnwalk61",
                             avatarUrl = "",
-                            htmlUrl = "https://github.com/agupta07505",
+                            htmlUrl = "https://github.com/johnwalk61",
                             contributions = 100
                         )
                     )

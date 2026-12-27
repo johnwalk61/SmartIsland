@@ -178,7 +178,7 @@ private fun WelcomeLinkButtons(context: Context) {
         TextButton(onClick = {
             runCatchingLogged(TAG, "Failed to open GitHub link") {
                 context.startActivity(
-                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland"))
+                    Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/johnwalk61/SmartIsland"))
                 )
             }
         }) {

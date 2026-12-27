@@ -143,28 +143,28 @@ private fun AboutRepoCard(
                     label = "Stars",
                     value = repoStats?.stars?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
-                    onClick = { context.startActivity(viewIntent("https://github.com/agupta07505/SmartIsland")) }
+                    onClick = { context.startActivity(viewIntent("https://github.com/johnwalk61/SmartIsland")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.ForkRight,
                     label = "Forks",
                     value = repoStats?.forks?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
-                    onClick = { context.startActivity(viewIntent("https://github.com/agupta07505/SmartIsland/fork")) }
+                    onClick = { context.startActivity(viewIntent("https://github.com/johnwalk61/SmartIsland/fork")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.BugReport,
                     label = "Issues",
                     value = repoStats?.openIssues?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
-                    onClick = { context.startActivity(viewIntent("https://github.com/agupta07505/SmartIsland/issues")) }
+                    onClick = { context.startActivity(viewIntent("https://github.com/johnwalk61/SmartIsland/issues")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.Description,
                     label = "License",
                     value = repoStats?.licenseName ?: "GPL-3.0",
                     tint = MaterialTheme.colorScheme.primary,
-                    onClick = { context.startActivity(viewIntent("https://github.com/agupta07505/SmartIsland/blob/main/LICENSE")) }
+                    onClick = { context.startActivity(viewIntent("https://github.com/johnwalk61/SmartIsland/blob/main/LICENSE")) }
                 )
             }
         }
@@ -244,7 +244,7 @@ private fun AboutLinksCard(
                 label = stringResource(R.string.privacy_policy_title),
                 subtitle = stringResource(R.string.privacy_policy_desc),
                 icon = Icons.Rounded.Lock,
-                onClick = { openLink(context, "https://github.com/agupta07505/SmartIsland/blob/main/PRIVACY.md", "Failed to open Privacy Policy") }
+                onClick = { openLink(context, "https://github.com/johnwalk61/SmartIsland/blob/main/PRIVACY.md", "Failed to open Privacy Policy") }
             )
             SettingsDivider(alpha = 0.25f)
 
@@ -253,7 +253,7 @@ private fun AboutLinksCard(
                 subtitle = stringResource(R.string.license_title),
                 infoDescription = null,
                 icon = Icons.Rounded.Description,
-                onClick = { openLink(context, "https://github.com/agupta07505/SmartIsland/blob/main/TERMS.md", "Failed to open Terms of Use") }
+                onClick = { openLink(context, "https://github.com/johnwalk61/SmartIsland/blob/main/TERMS.md", "Failed to open Terms of Use") }
             )
             SettingsDivider(alpha = 0.25f)
 
@@ -262,7 +262,7 @@ private fun AboutLinksCard(
                 subtitle = stringResource(R.string.star_on_github),
                 infoDescription = null,
                 icon = Icons.Rounded.Code,
-                onClick = { openLink(context, "https://github.com/agupta07505/SmartIsland", "Failed to open Open Source link") }
+                onClick = { openLink(context, "https://github.com/johnwalk61/SmartIsland", "Failed to open Open Source link") }
             )
         }
     }
@@ -293,7 +293,6 @@ private fun DeveloperContactCard(context: Context) {
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(14.dp))
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -301,37 +300,13 @@ private fun DeveloperContactCard(context: Context) {
                 ContactButton(
                     icon = { GithubIcon(tint = MaterialTheme.colorScheme.onSurface) },
                     label = "GitHub",
-                    onClick = { openLink(context, "https://github.com/agupta07505", "Failed to open GitHub profile") },
+                    onClick = { openLink(context, "https://github.com/johnwalk61", "Failed to open GitHub profile") },
                     modifier = Modifier.weight(1f)
                 )
                 ContactButton(
-                    icon = { LinkedinIcon() },
-                    label = "LinkedIn",
-                    onClick = { openLink(context, "https://linkedin.com/in/agupta07505", "Failed to open LinkedIn profile") },
-                    modifier = Modifier.weight(1f)
-                )
-            }
-            Spacer(modifier = Modifier.height(10.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                ContactButton(
-                    icon = { InstagramIcon() },
-                    label = "Instagram",
-                    onClick = { openLink(context, "https://instagram.com/agupta07505", "Failed to open Instagram profile") },
-                    modifier = Modifier.weight(1f)
-                )
-                ContactButton(
-                    icon = { EmailIcon(tint = Color(0xFFEA4335)) },
-                    label = "Email",
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_SENDTO).apply {
-                            data = Uri.parse("mailto:agupta07505@gmail.com")
-                            putExtra(Intent.EXTRA_SUBJECT, "Smarter Island App Feedback")
-                        }
-                        launchOrToast(context, intent, "Failed to send email", "Cannot open email app")
-                    },
+                    icon = { GithubIcon(tint = MaterialTheme.colorScheme.onSurface) },
+                    label = "Smarter Island repo",
+                    onClick = { openLink(context, "https://github.com/johnwalk61/SmartIsland", "Failed to open GitHub repository") },
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -445,77 +420,6 @@ private fun GithubIcon(tint: Color = Color.Black) {
             close()
         }
         drawPath(path, color = tint)
-    }
-}
-
-@Composable
-private fun LinkedinIcon() {
-    Box(
-        modifier = Modifier
-            .size(18.dp)
-            .background(Color(0xFF0A66C2), shape = RoundedCornerShape(4.dp)),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = "in",
-            color = Color.White,
-            fontWeight = FontWeight.Bold,
-            fontSize = 11.sp,
-            modifier = Modifier.padding(bottom = 2.dp)
-        )
-    }
-}
-
-@Composable
-private fun InstagramIcon() {
-    Canvas(modifier = Modifier.size(18.dp)) {
-        val w = size.width
-        val h = size.height
-        drawRoundRect(
-            color = Color(0xFFE1306C),
-            style = Stroke(width = 1.5.dp.toPx()),
-            cornerRadius = CornerRadius(5.dp.toPx())
-        )
-        drawCircle(
-            color = Color(0xFFE1306C),
-            radius = 4f.dp.toPx(),
-            style = Stroke(width = 1.2f.dp.toPx())
-        )
-        drawCircle(
-            color = Color(0xFFE1306C),
-            radius = 1f.dp.toPx(),
-            center = Offset(w * 0.72f, h * 0.28f)
-        )
-    }
-}
-
-@Composable
-private fun EmailIcon(tint: Color = Color.Black) {
-    Canvas(modifier = Modifier.size(18.dp)) {
-        val w = size.width
-        val h = size.height
-        val path = Path().apply {
-            moveTo(2.dp.toPx(), 4.dp.toPx())
-            lineTo(w - 2.dp.toPx(), 4.dp.toPx())
-            lineTo(w - 2.dp.toPx(), h - 4.dp.toPx())
-            lineTo(2.dp.toPx(), h - 4.dp.toPx())
-            close()
-        }
-        drawPath(
-            path = path,
-            color = tint,
-            style = Stroke(width = 1.5.dp.toPx())
-        )
-        val foldPath = Path().apply {
-            moveTo(2.dp.toPx(), 5.dp.toPx())
-            lineTo(w / 2f, h / 2f)
-            lineTo(w - 2.dp.toPx(), 5.dp.toPx())
-        }
-        drawPath(
-            path = foldPath,
-            color = tint,
-            style = Stroke(width = 1.2f.dp.toPx())
-        )
     }
 }
 
