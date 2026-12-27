@@ -229,6 +229,7 @@ internal fun SmartIslandSettings.putIdleWidgets(settingsObj: JSONObject) {
 settingsObj.put("idleGlyphTickSeconds", idleGlyphTickSeconds.toDouble())
 settingsObj.put("idleWidgetIds", idleWidgetIds)
 settingsObj.put("idleWidgetCycleSeconds", idleWidgetCycleSeconds)
+settingsObj.put("expandedMaxHeightPercent", expandedMaxHeightPercent)
 settingsObj.put("widgetIslandCloseSeconds", widgetIslandCloseSeconds)
 settingsObj.put("idleAlarmHideBeyond12h", idleAlarmHideBeyond12h)
 settingsObj.put("batteryOnlyWhenCharging", batteryOnlyWhenCharging)

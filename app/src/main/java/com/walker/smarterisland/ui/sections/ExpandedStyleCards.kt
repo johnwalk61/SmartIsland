@@ -18,6 +18,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableFloatState
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import kotlin.math.roundToInt
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -121,6 +124,22 @@ private fun ColumnScope.ExpandedBlurBlock(
             onValueChangeFinished = { scope.launch { repository.setExpandedBlurRadius(localBlurRadius) } }
         )
     }
+    var localMaxHeight by remember(settings.expandedMaxHeightPercent) {
+        mutableFloatStateOf(settings.expandedMaxHeightPercent.toFloat())
+    }
+    SliderSettingItem(
+        label = stringResource(R.string.slider_expanded_max_height),
+        value = localMaxHeight,
+        range = SmartIslandSettings.MIN_EXPANDED_MAX_HEIGHT_PERCENT.toFloat()..
+            SmartIslandSettings.MAX_EXPANDED_MAX_HEIGHT_PERCENT.toFloat(),
+        suffix = "%",
+        step = 5f,
+        onValueChange = { localMaxHeight = it },
+        onValueChangeFinished = {
+            scope.launch { repository.setExpandedMaxHeightPercent(localMaxHeight.roundToInt()) }
+        }
+    )
+    HintText(stringResource(R.string.slider_expanded_max_height_desc))
 }
 
 @Composable

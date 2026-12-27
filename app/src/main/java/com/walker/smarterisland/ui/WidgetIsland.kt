@@ -179,6 +179,9 @@ private fun widgetIslandListHeightDp(
                 )
             )
         }
+    } else if (kind == IdleWidgetKind.House) {
+        // The checklist body is one row per group plus its vertical padding
+        source.data.house?.contentHeightDp ?: 0f
     } else if (kind == IdleWidgetKind.Date) {
         // the date island grows to also name the next calendar event
         val next = source.data.nextEvent

@@ -230,6 +230,7 @@ data class SmartIslandSettings(
     val idleGlyphTickSeconds: Float = IdleSlots.DEFAULT_TICK_SECONDS,
     val idleWidgetIds: String = IdleWidgets.DEFAULT_IDS,
     val idleWidgetCycleSeconds: Int = IdleWidgets.DEFAULT_CYCLE_SECONDS,
+    val expandedMaxHeightPercent: Int = DEFAULT_EXPANDED_MAX_HEIGHT_PERCENT,
     /** Seconds of inactivity before the widget island closes; 0 = never. */
     val widgetIslandCloseSeconds: Int = WidgetIslandTimer.DEFAULT_SECONDS,
     /** What the charging battery island shows besides percent. */
@@ -588,6 +589,13 @@ data class SmartIslandSettings(
 
         fun normalizeScalePercent(percent: Int): Int =
             percent.coerceIn(MIN_ITEM_SCALE_PERCENT, MAX_ITEM_SCALE_PERCENT)
+
+        const val MIN_EXPANDED_MAX_HEIGHT_PERCENT = 50
+        const val MAX_EXPANDED_MAX_HEIGHT_PERCENT = 90
+        const val DEFAULT_EXPANDED_MAX_HEIGHT_PERCENT = 75
+
+        fun normalizeExpandedMaxHeightPercent(percent: Int): Int =
+            percent.coerceIn(MIN_EXPANDED_MAX_HEIGHT_PERCENT, MAX_EXPANDED_MAX_HEIGHT_PERCENT)
 
         fun normalizeAutoClearSeconds(seconds: Int): Int =
             if (seconds <= 0) 0 else seconds.coerceIn(MIN_NOTIF_AUTO_CLEAR_SECONDS, MAX_NOTIF_AUTO_CLEAR_SECONDS)

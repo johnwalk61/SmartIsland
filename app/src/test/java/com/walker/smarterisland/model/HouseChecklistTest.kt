@@ -45,6 +45,8 @@ class HouseChecklistTest {
         val parsed = HouseChecklistParser.parse(snapshot(*securedItems))
         assertNotNull(parsed)
         assertEquals(42L, parsed!!.savedAt)
+        // 3 rows at 34dp allowance plus 10dp padding top and bottom, so the tap island must be at least this tall.
+        assertEquals(122f, parsed.contentHeightDp, 0.001f)
         assertEquals(listOf("Smoke & CO", "Doors & locks", "Water & leaks"), parsed.rows.map { it.label })
         assertEquals(0, parsed.toCheck)
         assertFalse(parsed.anyDanger)

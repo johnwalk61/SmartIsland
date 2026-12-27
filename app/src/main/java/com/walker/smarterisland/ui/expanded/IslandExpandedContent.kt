@@ -9,6 +9,8 @@
 
 package com.walker.smarterisland.ui.expanded
 
+import com.walker.smarterisland.ui.expandedMaxHeightDp
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.background
@@ -42,6 +44,7 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -124,8 +127,10 @@ fun IslandExpandedContent(
 
     Column(modifier = modifier.fillMaxWidth().wrapContentHeight()) {
 
+        val maxExpandedHeight = expandedMaxHeightDp(settings, LocalConfiguration.current.screenHeightDp)
         val pageHeight = rememberPagerHeight(
-            pager, pageHeights, cardStepsAccess, mediaOpenKey, sideBySidePicker, siblingPickerOpen
+            pager, pageHeights, cardStepsAccess, mediaOpenKey, sideBySidePicker, siblingPickerOpen,
+            maxExpandedHeight
         )
         val currentPage = pageHeight.page
         val currentNotification = pageHeight.notification
@@ -211,6 +216,7 @@ private fun EmptyAppsIsland(
         return
     }
     val density = LocalDensity.current
+    val maxHeight = expandedMaxHeightDp(settings, LocalConfiguration.current.screenHeightDp)
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -218,7 +224,7 @@ private fun EmptyAppsIsland(
             .onSizeChanged {
                 val measuredHeight = with(density) { it.height.toDp() }
                 if (measuredHeight > 0.dp) {
-                    val clamped = measuredHeight.coerceIn(80.dp, 420.dp)
+                    val clamped = measuredHeight.coerceIn(80.dp, minOf(420.dp, maxHeight))
                     onHeightMeasured(clamped)
                 }
             }
@@ -371,24 +377,28 @@ private fun PortraitPicker(
     )
 }
 
-internal fun clampCardHeightForMode(mode: IslandMode?, height: Dp): Dp = when (mode) {
-    IslandMode.Battery -> height.coerceIn(72.dp, 104.dp)
-    IslandMode.IncomingCall -> height.coerceIn(72.dp, 125.dp)
-    IslandMode.CallEnded -> height.coerceIn(84.dp, 145.dp)
-    IslandMode.Notification -> height.coerceIn(95.dp, NOTIFICATION_CARD_MAX_HEIGHT)
-    IslandMode.Music -> height.coerceIn(115.dp, 300.dp)
-    IslandMode.LiveActivity -> height.coerceIn(140.dp, 260.dp)
-    IslandMode.Navigation -> height.coerceIn(NAVIGATION_EXPANDED_HEIGHT, NAVIGATION_EXPANDED_HEIGHT + 20.dp)
-    IslandMode.DownloadUpload -> height.coerceIn(120.dp, 240.dp)
-    IslandMode.Hotspot -> height.coerceIn(100.dp, 240.dp)
-    IslandMode.Bluetooth -> height.coerceIn(72.dp, 180.dp)
-    IslandMode.Flashlight -> height.coerceIn(TorchCardSize.SHORT_SCREEN_MIN_HEIGHT_DP.dp, TorchCardSize.MAX_HEIGHT_DP.dp)
-    IslandMode.ScreenRecording -> height.coerceIn(72.dp, 180.dp)
-    IslandMode.AudioRecording -> height.coerceIn(72.dp, 180.dp)
-    IslandMode.Timer -> height.coerceIn(72.dp, 180.dp)
-    IslandMode.Stopwatch -> height.coerceIn(72.dp, 180.dp)
-    IslandMode.Volume -> height.coerceIn(72.dp, 190.dp)
-    else -> height.coerceIn(80.dp, 220.dp)
+internal fun clampCardHeightForMode(mode: IslandMode?, height: Dp, maxHeightDp: Dp = 560.dp): Dp {
+    val (min, modeMax) = when (mode) {
+        IslandMode.Battery -> 72.dp to 104.dp
+        IslandMode.IncomingCall -> 72.dp to 125.dp
+        IslandMode.CallEnded -> 84.dp to 145.dp
+        IslandMode.Notification -> 95.dp to NOTIFICATION_CARD_MAX_HEIGHT
+        IslandMode.Music -> 115.dp to 300.dp
+        IslandMode.LiveActivity -> 140.dp to 260.dp
+        IslandMode.Navigation -> NAVIGATION_EXPANDED_HEIGHT to (NAVIGATION_EXPANDED_HEIGHT + 20.dp)
+        IslandMode.DownloadUpload -> 120.dp to 240.dp
+        IslandMode.Hotspot -> 100.dp to 240.dp
+        IslandMode.Bluetooth -> 72.dp to 180.dp
+        IslandMode.Flashlight ->
+            TorchCardSize.SHORT_SCREEN_MIN_HEIGHT_DP.dp to TorchCardSize.MAX_HEIGHT_DP.dp
+        IslandMode.ScreenRecording -> 72.dp to 180.dp
+        IslandMode.AudioRecording -> 72.dp to 180.dp
+        IslandMode.Timer -> 72.dp to 180.dp
+        IslandMode.Stopwatch -> 72.dp to 180.dp
+        IslandMode.Volume -> 72.dp to 190.dp
+        else -> 80.dp to 220.dp
+    }
+    return height.coerceIn(min, modeMax.coerceAtMost(maxHeightDp).coerceAtLeast(min))
 }
 
 internal fun cardAccentColor(notification: IslandNotification, settings: SmartIslandSettings): Color =

@@ -450,6 +450,9 @@ internal fun SmartIslandSettings.readJsonIdleWidgets(r: BackupReader): SmartIsla
                 IdleWidgets.MIN_CYCLE_SECONDS,
                 IdleWidgets.MAX_CYCLE_SECONDS
             ),
+        expandedMaxHeightPercent = SmartIslandSettings.normalizeExpandedMaxHeightPercent(
+            obj.optInt("expandedMaxHeightPercent", defaults.expandedMaxHeightPercent)
+        ),
         idleAlarmHideBeyond12h = obj.optBoolean("idleAlarmHideBeyond12h", defaults.idleAlarmHideBeyond12h),
         batteryOnlyWhenCharging = obj.optBoolean("batteryOnlyWhenCharging", defaults.batteryOnlyWhenCharging),
         idleBeatOnlyOnChange = obj.optBoolean("idleBeatOnlyOnChange", defaults.idleBeatOnlyOnChange),

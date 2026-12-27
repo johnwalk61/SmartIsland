@@ -498,6 +498,9 @@ class SmartIslandSettingsRepository(private val context: Context, profile: FoldP
             value) { IdleWidgets.normalize(it) }
     suspend fun setIdleWidgetCycleSeconds(value: Int) = putClamped(SettingsKeys.IdleWidgetCycleSeconds, value,
             IdleWidgets.MIN_CYCLE_SECONDS, IdleWidgets.MAX_CYCLE_SECONDS)
+    suspend fun setExpandedMaxHeightPercent(value: Int) = putClamped(SettingsKeys.ExpandedMaxHeightPercent, value,
+            SmartIslandSettings.MIN_EXPANDED_MAX_HEIGHT_PERCENT,
+            SmartIslandSettings.MAX_EXPANDED_MAX_HEIGHT_PERCENT)
     suspend fun setIdleAlarmHideBeyond12h(value: Boolean) = put(SettingsKeys.IdleAlarmHideBeyond12h, value)
     suspend fun setBatteryOnlyWhenCharging(value: Boolean) = put(SettingsKeys.BatteryOnlyWhenCharging, value)
     suspend fun setIdleBeatOnlyOnChange(value: Boolean) = put(SettingsKeys.IdleBeatOnlyOnChange, value)

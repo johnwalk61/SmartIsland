@@ -9,6 +9,8 @@
 
 package com.walker.smarterisland.ui.expanded
 
+import com.walker.smarterisland.ui.expandedMaxHeightDp
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -43,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -187,12 +190,13 @@ internal fun rememberSplitState(
         }
     }
     val heldBesideFull = besideHold[0]?.depth == CardDepth.Picture
+    val maxHeightDp = expandedMaxHeightDp(settings, LocalConfiguration.current.screenHeightDp)
     val shownHeight = when {
         pictureBeside -> pictureIslandStepHeight(fullSize = besideSteps.depth == CardDepth.Picture)
         sideBySide && splitIslandIsPicture[0] -> pictureIslandStepHeight(fullSize = heldBesideFull)
         sideBySide -> maxOf(targetHeight, siblingPickerHeight(splitPickerSiblings.size, compact = true))
             // Not 260: a notification with the reader, a chip row and the action row is NOTIFICATION_CARD_MAX_HEIGHT
-            .coerceAtMost(maxOf(260.dp, NOTIFICATION_CARD_MAX_HEIGHT))
+            .coerceAtMost(minOf(maxOf(260.dp, NOTIFICATION_CARD_MAX_HEIGHT), maxHeightDp))
         pickerShown -> siblingPickerHeight(pickerSiblings.size)
         else -> targetHeight
     }
@@ -559,6 +563,7 @@ private fun SplitPictureIsland(
     val besideHold = split.besideHold
     val shownHeight = split.shownHeight
     val islandSteps = if (pictureBeside) besideSteps else (besideHold[0] ?: besideSteps)
+    val maxHeightDp = expandedMaxHeightDp(settings, LocalConfiguration.current.screenHeightDp)
     val shown = splitCard.media.getOrNull(islandSteps.pictureIndex ?: mediaExpansion.index)
     val selectorShown = islandSteps.depth == CardDepth.Selector
     // Like the sibling picker's island
@@ -566,7 +571,7 @@ private fun SplitPictureIsland(
         .layout { measurable, constraints ->
             val naturalPx = shownHeight.roundToPx()
             val hPx = if (stepDrag.active && stepDrag.heightDp >= 0f) {
-                (stepDrag.heightDp * density.density).roundToInt().coerceIn(1, maxOf(260.dp, NOTIFICATION_CARD_MAX_HEIGHT).roundToPx())
+                (stepDrag.heightDp * density.density).roundToInt().coerceIn(1, minOf(maxOf(260.dp, NOTIFICATION_CARD_MAX_HEIGHT), maxHeightDp).roundToPx())
             } else naturalPx
             val placeable = measurable.measure(constraints.copy(minHeight = hPx, maxHeight = hPx))
             layout(placeable.width, hPx) { placeable.place(0, 0) }

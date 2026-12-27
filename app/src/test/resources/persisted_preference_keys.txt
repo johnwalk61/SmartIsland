@@ -117,6 +117,7 @@ float x_offset
 float y_offset
 int auto_hide_timeout_seconds
 int battery_warning_ms
+int expanded_max_height_percent
 int icon_scale_percent
 int idle_glyph_scale
 int idle_schedule_night_end_hour

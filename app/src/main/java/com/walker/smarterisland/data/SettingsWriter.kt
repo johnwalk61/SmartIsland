@@ -375,6 +375,8 @@ private fun SmartIslandSettings.writeIdleWidgets(prefs: MutablePreferences) {
         IdleWidgets.MIN_CYCLE_SECONDS,
         IdleWidgets.MAX_CYCLE_SECONDS
     )
+    prefs[SettingsKeys.ExpandedMaxHeightPercent] =
+        SmartIslandSettings.normalizeExpandedMaxHeightPercent(expandedMaxHeightPercent)
     prefs[SettingsKeys.WidgetIslandCloseSeconds] = WidgetIslandTimer.normalize(widgetIslandCloseSeconds)
     prefs[SettingsKeys.IdleAlarmHideBeyond12h] = idleAlarmHideBeyond12h
     prefs[SettingsKeys.BatteryOnlyWhenCharging] = batteryOnlyWhenCharging

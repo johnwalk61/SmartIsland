@@ -29,6 +29,10 @@ data class HouseChecklist(
     val rows: List<HouseChecklistRow>,
     val savedAt: Long = 0L
 ) {
+    /** Height the tap-to-open checklist body needs: vertical padding plus one row per group. */
+    val contentHeightDp: Float
+        get() = HOUSE_BODY_VERTICAL_PADDING_DP * 2 + rows.size * HOUSE_ROW_HEIGHT_DP
+
     val toCheck: Int get() = rows.count { it.isBad }
     val anyDanger: Boolean get() = rows.any { it.severity == 2 }
 
@@ -138,3 +142,9 @@ object HouseChecklistParser {
         }
     }
 }
+
+/** Row height of the checklist body in the widget island (see HouseIslandBody). */
+const val HOUSE_ROW_HEIGHT_DP = 34f
+
+/** Vertical padding above/below the checklist rows in the widget island. */
+const val HOUSE_BODY_VERTICAL_PADDING_DP = 10f

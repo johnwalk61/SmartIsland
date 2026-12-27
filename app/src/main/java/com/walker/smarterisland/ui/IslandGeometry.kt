@@ -7,6 +7,8 @@
 
 package com.walker.smarterisland.ui
 
+import com.walker.smarterisland.data.SmartIslandSettings
+
 import android.content.Context
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.foundation.layout.width
@@ -179,6 +181,10 @@ internal fun idleClosePlan(
     )
 
 internal enum class CompactNotificationShape { MiniPill, Circle }
+
+/** Tallest the expanded card may grow: the user's configured share of screen height. */
+internal fun expandedMaxHeightDp(settings: SmartIslandSettings, screenHeightDp: Int): Dp =
+    (screenHeightDp * settings.expandedMaxHeightPercent / 100f).dp.coerceAtLeast(200.dp)
 
 internal fun defaultEstimatedHeightForMode(mode: IslandMode?): Dp {
     return when (mode) {

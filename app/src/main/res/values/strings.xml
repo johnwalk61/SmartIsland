@@ -451,6 +451,8 @@
     <string name="toggle_expanded_blur_title">Background Blur</string>
     <string name="toggle_expanded_blur_desc">Blurs artwork and backdrop inside an open card. Needs Android 12+</string>
     <string name="slider_expanded_blur_radius">Blur Strength</string>
+    <string name="slider_expanded_max_height">Max expanded height</string>
+    <string name="slider_expanded_max_height_desc">Tallest the opened card grows, as a share of screen height. Cards fit their content up to this.</string>
     <string name="blur_mode_off">Off</string>
     <string name="blur_mode_card">Card blur</string>
     <string name="media_output_this_phone">This phone</string>

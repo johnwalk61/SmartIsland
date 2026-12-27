@@ -551,6 +551,9 @@ private fun SmartIslandSettings.readIdleWidgets(prefs: Preferences): SmartIsland
                 IdleWidgets.MIN_CYCLE_SECONDS,
                 IdleWidgets.MAX_CYCLE_SECONDS
             ),
+        expandedMaxHeightPercent = SmartIslandSettings.normalizeExpandedMaxHeightPercent(
+            prefs[SettingsKeys.ExpandedMaxHeightPercent] ?: defaults.expandedMaxHeightPercent
+        ),
         idleAlarmHideBeyond12h = prefs[SettingsKeys.IdleAlarmHideBeyond12h] ?: defaults.idleAlarmHideBeyond12h,
         batteryOnlyWhenCharging = prefs[SettingsKeys.BatteryOnlyWhenCharging] ?: defaults.batteryOnlyWhenCharging,
         idleBeatOnlyOnChange = prefs[SettingsKeys.IdleBeatOnlyOnChange] ?: defaults.idleBeatOnlyOnChange,

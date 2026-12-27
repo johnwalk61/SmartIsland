@@ -182,9 +182,6 @@ internal class PagerHeight(
     val targetHeight: Dp
 )
 
-/** The tallest height the shell is aimed at: the tallest card (notification or torch), so nothing is cut short. */
-private val PAGER_TARGET_MAX_HEIGHT = maxOf(NOTIFICATION_CARD_MAX_HEIGHT, TorchCardSize.MAX_HEIGHT_DP.dp)
-
 @Composable
 internal fun rememberPagerHeight(
     pager: ExpandedPager,
@@ -192,7 +189,8 @@ internal fun rememberPagerHeight(
     cardStepsAccess: CardStepsAccess,
     mediaOpenKey: String?,
     sideBySidePicker: Boolean,
-    siblingPickerOpen: Boolean
+    siblingPickerOpen: Boolean,
+    maxHeightDp: Dp
 ): PagerHeight {
     val pagerState = pager.state
     val pageCards = pager.pageCards
@@ -213,10 +211,10 @@ internal fun rememberPagerHeight(
             return when {
                 notif.key == mediaOpenKey -> if (shownSteps.pictureHalf) PICTURE_MID_HEIGHT else EXPANDED_MEDIA_HEIGHT
                 !sideBySidePicker && shownSteps.depth == CardDepth.Selector -> PICTURE_MID_HEIGHT
-                else -> clampCardHeightForMode(notif.mode, height)
-            }
+                else -> clampCardHeightForMode(notif.mode, height, maxHeightDp)
+            }.coerceAtMost(maxHeightDp)
         }
-        return clampCardHeightForMode(notif?.mode, height)
+        return clampCardHeightForMode(notif?.mode, height, maxHeightDp)
     }
 
     // The last measured height of each card: a card that is measured again holds it meanwhile, a card that arrives
@@ -244,10 +242,10 @@ internal fun rememberPagerHeight(
         val nextNotification = cardAt(nextPage)
         val nextHeight = heightOrHold(nextNotification)
         val fraction = abs(offsetFraction)
-        // Each card is already held to its own range (clampCardHeightForMode), this only keeps the blend between 2
-        // of them sane. The ceiling is the tallest card, the torch: with 260 dp the shell cut it off short
+        // Each card is already held to its own range (clampCardHeightForMode) and under the user's max height,
+        // this only keeps the blend between 2 of them sane
         val blended = (currentPageHeight + (nextHeight - currentPageHeight) * fraction)
-            .coerceIn(72.dp, PAGER_TARGET_MAX_HEIGHT)
+            .coerceIn(72.dp, maxHeightDp.coerceAtLeast(72.dp))
         val bothMeasured = currentNotification?.let { pageHeights[it.key] } != null &&
             nextNotification?.let { pageHeights[it.key] } != null
         if (bothMeasured && fraction == 0f && currentNotification != null) {

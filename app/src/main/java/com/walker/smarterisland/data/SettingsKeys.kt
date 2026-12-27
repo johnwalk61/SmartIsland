@@ -190,6 +190,7 @@ internal object SettingsKeys {
     val IdleGlyphTickSeconds = floatPreferencesKey("idle_glyph_tick_seconds")
     val IdleWidgetIds = stringPreferencesKey("idle_widget_ids")
     val IdleWidgetCycleSeconds = intPreferencesKey("idle_widget_cycle_seconds")
+    val ExpandedMaxHeightPercent = intPreferencesKey("expanded_max_height_percent")
     val WidgetIslandCloseSeconds = intPreferencesKey("widget_island_close_seconds")
     val IdleAlarmHideBeyond12h = booleanPreferencesKey("idle_alarm_hide_beyond_12h")
     val BatteryOnlyWhenCharging = booleanPreferencesKey("battery_only_when_charging")

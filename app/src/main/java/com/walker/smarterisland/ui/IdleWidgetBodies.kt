@@ -508,7 +508,7 @@ internal fun HouseIslandBody(frame: IdleWidgetFrame) {
         } else {
             house.rows.forEach { row ->
                 Row(
-                    modifier = Modifier.fillMaxWidth().height(24.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {

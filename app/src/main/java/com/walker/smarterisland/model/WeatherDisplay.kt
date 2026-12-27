@@ -199,11 +199,11 @@ object WeatherParser {
 
 object WeatherDisplay {
     const val ISLAND_PAD_DP = 8f
-    const val ISLAND_HEADER_DP = 36f
+    const val ISLAND_HEADER_DP = 52f
     const val ISLAND_GAP_DP = 6f
-    const val ISLAND_STAT_ROW_DP = 28f
-    const val ISLAND_HOURLY_DP = 46f
-    const val ISLAND_MAX_DP = 220f
+    const val ISLAND_STAT_ROW_DP = 36f
+    const val ISLAND_HOURLY_DP = 58f
+    const val ISLAND_MAX_DP = 280f
     const val HOURLY_SHOWN = 4
 
     fun slots(mode: String, s: WeatherSnapshot, fahrenheit: Boolean): WeatherSlots {
