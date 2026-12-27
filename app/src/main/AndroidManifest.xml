@@ -52,6 +52,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH" />
     <!-- Call card: mute mic and switch audio output. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Walker Climate's exported weather (its provider defines this permission). -->
+    <uses-permission android:name="com.walker.walkerclimate.permission.READ_WEATHER" />
 
     <queries>
         <!-- Shizuku check. -->
@@ -60,6 +62,8 @@
         <package android:name="com.libremobileos.freeform" />
         <!-- Settings pages (hotspot, Wi-Fi). -->
         <package android:name="com.android.settings" />
+        <!-- Walker Climate weather provider. -->
+        <package android:name="com.walker.walkerclimate" />
         <!-- Clock app, for the Timer utility. -->
         <intent>
             <action android:name="android.intent.action.SHOW_TIMERS" />
@@ -219,5 +223,13 @@
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <!-- Walker Climate pings this (no payload) after a weather refresh. -->
+        <receiver
+            android:name=".util.WalkerClimateUpdateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.walker.walkerclimate.action.WEATHER_UPDATED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

@@ -1,5 +1,5 @@
 /*
- * Smart Island (2026)
+ * Smarter Island (2026)
  * © Animesh Gupta — github.com/agupta07505
  * Licensed under the GNU GPL v3 License
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
@@ -36,15 +36,15 @@ val hasReleaseSigning = signingStoreFile.isPresent &&
     signingKeyPassword.isPresent
 
 android {
-    namespace = "com.agupta07505.smartisland"
+    namespace = "com.walker.smarterisland"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.agupta07505.smartisland"
+        applicationId = "com.walker.smarterisland"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "7.9.2"
+        versionCode = 1
+        versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

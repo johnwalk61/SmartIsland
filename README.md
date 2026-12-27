@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.png" width="108" height="108" alt="Smart Island Logo" />
+  <img src="assets/logo.png" width="108" height="108" alt="Smarter Island Logo" />
 </p>
 
-<h1 align="center">Smart Island</h1>
+<h1 align="center">Smarter Island</h1>
 
 <p align="center">
   <strong>A lightweight, privacy-first Android overlay that shows notifications, media, calls and more around your camera cutout.</strong>
@@ -38,7 +38,7 @@
 
 ## What it is
 
-Smart Island puts a small pill around your camera cutout or status bar. Notifications, music, calls, charging, timers and navigation show up in it, and a tap opens each one into a card. When nothing is going on, a clock, the weather, your net speed or the next alarm take turns in the same spot.
+Smarter Island puts a small pill around your camera cutout or status bar. Notifications, music, calls, charging, timers and navigation show up in it, and a tap opens each one into a card. When nothing is going on, a clock, the weather, your net speed or the next alarm take turns in the same spot.
 
 Everything happens on your device. There is no account, no analytics and no cloud.
 
@@ -111,7 +111,7 @@ The app is built with **Material 3**, so settings, switches and dialogs match th
 
 ### Languages
 
-Smart Island is available in **English, Spanish, Japanese, Brazilian Portuguese, and Simplified Chinese**. Settings descriptions and info dialogs are localized alongside the labels.
+Smarter Island is available in **English, Spanish, Japanese, Brazilian Portuguese, and Simplified Chinese**. Settings descriptions and info dialogs are localized alongside the labels.
 
 Translations live in `app/src/main/res/values-<locale>/`. If you would like to help translate into another language or polish existing phrases, see [CONTRIBUTING.md](CONTRIBUTING.md). An automated helper script is included at [`scripts/translate_strings.py`](scripts/translate_strings.py) powered by LibreTranslate.
 
@@ -135,7 +135,7 @@ Translations live in `app/src/main/res/values-<locale>/`. If you would like to h
 
 ## Privacy & permissions
 
-Smart Island asks for what it needs to do its job and nothing more:
+Smarter Island asks for what it needs to do its job and nothing more:
 
 - **Overlay and notification access** to draw the island and read alerts, media and timers.
 - **Foreground service and battery optimisation** so Android keeps it alive.
@@ -172,5 +172,5 @@ Come say hi on [Telegram](https://telegram.me/SmartIslandApp). Plans live in [RO
 
 ## License
 
-Smart Island is licensed under the [GNU General Public License v3.0](LICENSE).  
+Smarter Island is licensed under the [GNU General Public License v3.0](LICENSE).  
 Copyright (C) 2026 **Animesh Gupta**.

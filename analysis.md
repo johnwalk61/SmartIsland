@@ -1,6 +1,6 @@
 # Smart Island: Technical Analysis
 
-Reference for how the app is built, as of the dev branch (the 7.5.0 work). Source paths are relative to `app/src/main/java/com/agupta07505/smartisland/` unless stated.
+Reference for how the app is built, as of the dev branch (the 7.5.0 work). Source paths are relative to `app/src/main/java/com/walker/smarterisland/` unless stated.
 
 ---
 
