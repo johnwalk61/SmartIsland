@@ -230,6 +230,14 @@ internal fun rememberIdleWidgetFrame(
     val paused = ui?.idleCyclePaused == true || ui?.widgetIslandOpen == true
     val rotates = active && visible.size > 1 && !paused
     val rotation = rememberIdleRotation(active, settings.idleWidgetPinnedFirst.isNotEmpty())
+    var lastVisible by remember { mutableStateOf<List<IdleWidgetKind>?>(null) }
+    SideEffect {
+        val prev = lastVisible
+        if (prev != null && prev != visible) {
+            rotation.step = IdleWidgets.adjustedStep(prev, visible, rotation.step)
+        }
+        lastVisible = visible
+    }
     val appear = animateFloatAsState(
         targetValue = if (active && rotation.settled) 1f else 0f,
         animationSpec = tween(durationMillis = 220),

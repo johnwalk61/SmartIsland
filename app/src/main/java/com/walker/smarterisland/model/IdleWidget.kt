@@ -65,6 +65,21 @@ object IdleWidgets {
     fun pick(kinds: List<IdleWidgetKind>, step: Int): IdleWidgetKind? =
         if (kinds.isEmpty()) null else kinds[Math.floorMod(step, kinds.size)]
 
+    /**
+     * Step to keep showing the same widget after the available list changes size (a widget gained or lost its
+     * data mid-rotation). Without this the modulo remaps the step and the current widget repeats once.
+     * If the shown widget left the list, the step lands on the one that took its place.
+     */
+    fun adjustedStep(previous: List<IdleWidgetKind>, current: List<IdleWidgetKind>, step: Int): Int {
+        if (previous.isEmpty() || current.isEmpty() || previous == current) return step
+        val shown = pick(previous, step) ?: return step
+        return if (shown in current) {
+            current.indexOf(shown)
+        } else {
+            minOf(previous.indexOf(shown), current.lastIndex)
+        }
+    }
+
     fun useFahrenheit(unit: String, regionCountry: String): Boolean = when (unit) {
         UNIT_FAHRENHEIT -> true
         UNIT_CELSIUS -> false
