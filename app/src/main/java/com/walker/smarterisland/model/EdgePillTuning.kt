@@ -82,7 +82,7 @@ data class EdgePillTuning(
         val CAMERA_LENGTH = 4f..60f
 
         val WIDTH = 24f..60f
-        val HEIGHT = 76f..180f
+        val HEIGHT = 76f..450f
         val X_OFFSET = -12f..40f
         val Y_OFFSET = -120f..120f
         val RADIUS = 0f..40f

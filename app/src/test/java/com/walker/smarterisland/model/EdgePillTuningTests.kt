@@ -427,7 +427,7 @@ class EdgePillFitTest {
     }
 
     @Test fun hugeHoleLengthIsCapped() {
-        assertEquals(EdgePillTuning.HEIGHT.endInclusive, EdgePillFit.lengthFor(400f), eps)
+        assertEquals(EdgePillTuning.HEIGHT.endInclusive, EdgePillFit.lengthFor(1000f), eps)
     }
 
     @Test
