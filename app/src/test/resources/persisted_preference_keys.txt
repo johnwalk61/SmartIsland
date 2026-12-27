@@ -1,5 +1,6 @@
 boolean allow_network_checks
 boolean app_face_id_enabled
+boolean auto_copy_message_codes
 boolean auto_expand_on_lock_screen
 boolean auto_expand_on_notification
 boolean auto_hide_pill

@@ -217,6 +217,7 @@ internal fun SmartIslandSettings.readJsonDisplayAndExpandedStyle(r: BackupReader
         autoExpandOnLockScreen = obj.optBoolean("autoExpandOnLockScreen", defaults.autoExpandOnLockScreen),
         showSuggestedReplies = obj.optBoolean("showSuggestedReplies", defaults.showSuggestedReplies),
         showCopyCodeChip = obj.optBoolean("showCopyCodeChip", defaults.showCopyCodeChip),
+        autoCopyMessageCodes = obj.optBoolean("autoCopyMessageCodes", defaults.autoCopyMessageCodes),
         enableShadow = obj.optBoolean("enableShadow", defaults.enableShadow),
         expandedBlurEnabled = obj.optBoolean("expandedBlurEnabled", defaults.expandedBlurEnabled),
         expandedBlurRadius = safeFloat("expandedBlurRadius", defaults.expandedBlurRadius, MIN_EXPANDED_BLUR,

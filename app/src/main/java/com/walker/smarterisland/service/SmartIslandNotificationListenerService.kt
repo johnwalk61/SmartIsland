@@ -48,7 +48,9 @@ import com.walker.smarterisland.service.NotificationCardReader.readCustomViews
 import com.walker.smarterisland.service.NotificationCardReader.resolveActions
 import com.walker.smarterisland.service.NotificationCardReader.standardActionsOf
 import com.walker.smarterisland.util.AppEventRules
+import com.walker.smarterisland.model.OtpCodes
 import com.walker.smarterisland.util.AppLogRecorder
+import com.walker.smarterisland.util.CodeClipboard
 import com.walker.smarterisland.util.CallCardRules
 import com.walker.smarterisland.util.CallStyleExtras
 import com.walker.smarterisland.util.ClockPackageRules
@@ -99,6 +101,7 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class SmartIslandNotificationListenerService : NotificationListenerService() {
     @Volatile private var currentSettings = SmartIslandSettings.Default
+    @Volatile private var lastAutoCopiedStamp: String? = null
     private val admission by lazy { NotificationAdmission(this) { currentSettings } }
     private val shadeHost = object : ShadeSyncHost {
         override fun readActive(): Array<StatusBarNotification>? = activeNotifications
@@ -359,7 +362,7 @@ class SmartIslandNotificationListenerService : NotificationListenerService() {
                 mode = IslandMode.Music,
                 contentIntent = launchIntent
             )
-            notificationRepository.postNotification(fallbackCard, autoExpand = false)
+        notificationRepository.postNotification(fallbackCard, autoExpand = false)
         }
     }
 
@@ -888,6 +891,7 @@ class SmartIslandNotificationListenerService : NotificationListenerService() {
         } else {
             card
         }
+        maybeAutoCopyMessageCode(cardToPost)
         notificationRepository.postNotification(
             cardToPost,
             autoExpand = shouldAutoExpand(
@@ -900,6 +904,17 @@ class SmartIslandNotificationListenerService : NotificationListenerService() {
             content, settings, isInitialSync, removedFromShade, isNewNotif, shouldIslandOnly, timer.viewRunningMs,
             capturedRanking = capturedRanking, updatedAlert = updatedAlert
         )
+    }
+
+    /** Copies a detected sign-in code from a text/MMS/email notification straight to the clipboard, once per code. */
+    private fun maybeAutoCopyMessageCode(card: IslandNotification) {
+        val code = OtpCodes.autoCopyCodeFor(card, currentSettings.autoCopyMessageCodes) ?: return
+        val stamp = card.key + "|" + code
+        if (stamp == lastAutoCopiedStamp) return
+        lastAutoCopiedStamp = stamp
+        if (CodeClipboard.copy(this, code)) {
+            AppLogRecorder.i(TAG, "auto-copied sign-in code from ${card.packageName}")
+        }
     }
 
     private class PostedContent(

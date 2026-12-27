@@ -213,6 +213,8 @@
     <string name="toggle_suggested_replies_title">Suggested Replies</string>
     <string name="toggle_copy_code_chip_title">Quick Copy OTP Codes</string>
     <string name="toggle_copy_code_chip_desc">Adds a one-tap Copy button to verification code notifications.</string>
+    <string name="toggle_auto_copy_codes_title">Auto-copy codes from messages &amp; email</string>
+    <string name="toggle_auto_copy_codes_desc">When a text, MMS or email arrives with a sign-in code, put it straight on the clipboard (marked sensitive). Only for messaging and mail apps.</string>
     <string name="toggle_suggested_replies_desc">Shows one-tap reply suggestions on messages (requires Android Enhanced Notifications).</string>
     <string name="toggle_auto_expand_desc">Automatically opens the card when a sound-enabled notification arrives.</string>
     <string name="toggle_quick_actions_title">Notification Quick Actions</string>

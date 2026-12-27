@@ -167,6 +167,7 @@ private fun SmartIslandSettings.writeAutoExpand(prefs: MutablePreferences) {
     prefs[SettingsKeys.AutoExpandOnLockScreen] = autoExpandOnLockScreen
     prefs[SettingsKeys.ShowSuggestedReplies] = showSuggestedReplies
     prefs[SettingsKeys.ShowCopyCodeChip] = showCopyCodeChip
+    prefs[SettingsKeys.AutoCopyMessageCodes] = autoCopyMessageCodes
     prefs[SettingsKeys.NoExpandPackages] = noExpandPackages.validPackages()
     prefs[SettingsKeys.NoAutoExpandPackages] = noAutoExpandPackages.validPackages()
     prefs[SettingsKeys.AutoExpandPackages] = autoExpandPackages

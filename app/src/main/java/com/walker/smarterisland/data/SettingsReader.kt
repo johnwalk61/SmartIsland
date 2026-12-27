@@ -251,6 +251,7 @@ private fun SmartIslandSettings.readAutoExpand(prefs: Preferences): SmartIslandS
         autoExpandOnLockScreen = prefs[SettingsKeys.AutoExpandOnLockScreen] ?: defaults.autoExpandOnLockScreen,
         showSuggestedReplies = prefs[SettingsKeys.ShowSuggestedReplies] ?: defaults.showSuggestedReplies,
         showCopyCodeChip = prefs[SettingsKeys.ShowCopyCodeChip] ?: defaults.showCopyCodeChip,
+        autoCopyMessageCodes = prefs[SettingsKeys.AutoCopyMessageCodes] ?: defaults.autoCopyMessageCodes,
         noExpandPackages = prefs[SettingsKeys.NoExpandPackages]?.validPackages()
             ?: defaults.noExpandPackages,
         noAutoExpandPackages = prefs[SettingsKeys.NoAutoExpandPackages]?.validPackages()

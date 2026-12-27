@@ -289,6 +289,7 @@ class SmartIslandSettingsRepository(private val context: Context, profile: FoldP
     suspend fun setShowSuggestedReplies(value: Boolean) = put(SettingsKeys.ShowSuggestedReplies, value)
 
     suspend fun setShowCopyCodeChip(value: Boolean) = put(SettingsKeys.ShowCopyCodeChip, value)
+    suspend fun setAutoCopyMessageCodes(value: Boolean) = put(SettingsKeys.AutoCopyMessageCodes, value)
     suspend fun setAutoExpandOnLockScreen(value: Boolean) = put(SettingsKeys.AutoExpandOnLockScreen, value)
     suspend fun setIdleTimeoutNever(value: Boolean) = put(SettingsKeys.IdleTimeoutNever, value)
     suspend fun setIdleTimeoutMs(value: Int) = putClamped(SettingsKeys.IdleTimeoutMs, value,

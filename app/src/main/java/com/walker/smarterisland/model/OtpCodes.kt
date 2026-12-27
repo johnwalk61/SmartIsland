@@ -92,6 +92,28 @@ object OtpCodes {
         return find(notification.title, notification.text, notification.bigText)?.let { OtpChip.Detected(it) }
     }
 
+    /** Apps whose notifications may auto-copy a detected code: SMS/MMS messengers and email clients. */
+    val MESSAGE_PACKAGES = setOf(
+        "com.google.android.apps.messaging",
+        "com.android.mms",
+        "com.samsung.android.messaging",
+        "com.google.android.gm",
+        "com.microsoft.office.outlook",
+        "com.samsung.android.email.provider",
+        "ch.protonmail.android",
+        "com.yahoo.mobile.client.android.mail"
+    )
+
+    /**
+     * The code to copy automatically when [notification] arrives, or null. Only for message/email apps, and only
+     * when the island would copy the code itself — when the app (or Android) brought its own copy button, tapping
+     * the chip fires that instead of putting a second copy on the clipboard.
+     */
+    fun autoCopyCodeFor(notification: IslandNotification, enabled: Boolean): String? {
+        if (!enabled || notification.packageName !in MESSAGE_PACKAGES) return null
+        return (chipFor(notification, enabled = true) as? OtpChip.Detected)?.code
+    }
+
     private fun isAmount(text: String, start: Int): Boolean =
         AMOUNT_BEFORE.containsMatchIn(text.substring(0, start))
 

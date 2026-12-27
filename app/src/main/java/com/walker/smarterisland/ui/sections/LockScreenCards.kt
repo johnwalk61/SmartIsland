@@ -286,6 +286,16 @@ internal fun DisplayRulesCard(
         SettingsDivider(0.2f)
 
         ToggleRowItem(
+            searchKey = "np.auto_copy_codes",
+            title = stringResource(R.string.toggle_auto_copy_codes_title),
+            subtitle = stringResource(R.string.toggle_auto_copy_codes_desc),
+            icon = Icons.Rounded.ContentCopy,
+            checked = settings.autoCopyMessageCodes,
+            onCheckedChange = scope.saveToggle(repository::setAutoCopyMessageCodes)
+        )
+        SettingsDivider(0.2f)
+
+        ToggleRowItem(
             searchKey = "np.expand_during_dnd",
             title = stringResource(R.string.toggle_expand_during_dnd_title),
             subtitle = stringResource(R.string.toggle_expand_during_dnd_desc),

@@ -72,6 +72,7 @@ internal object SettingsKeys {
     val AutoExpandOnLockScreen = booleanPreferencesKey("auto_expand_on_lock_screen")
     val ShowSuggestedReplies = booleanPreferencesKey("show_suggested_replies")
     val ShowCopyCodeChip = booleanPreferencesKey("show_copy_code_chip")
+    val AutoCopyMessageCodes = booleanPreferencesKey("auto_copy_message_codes")
     val EnableShadow = booleanPreferencesKey("enable_shadow")
     val ExpandedBlurEnabled = booleanPreferencesKey("expanded_blur_enabled")
     val ExpandedBlurRadius = floatPreferencesKey("expanded_blur_radius")

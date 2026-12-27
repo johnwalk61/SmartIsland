@@ -97,6 +97,7 @@ data class SmartIslandSettings(
     val autoExpandOnLockScreen: Boolean = true,
     val showSuggestedReplies: Boolean = false,
     val showCopyCodeChip: Boolean = true,
+    val autoCopyMessageCodes: Boolean = true,
     val enableShadow: Boolean = true,
     val expandedBlurEnabled: Boolean = true,
     val expandedBlurRadius: Float = 24f,

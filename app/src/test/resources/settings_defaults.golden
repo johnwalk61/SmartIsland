@@ -4,6 +4,7 @@ animSpeedLandscape=relaxed
 animSpeedPortrait=relaxed
 appFaceIdEnabled=true
 appFaceIdStyle=square_tick
+autoCopyMessageCodes=true
 autoExpandOnLockScreen=true
 autoExpandOnNotification=true
 autoExpandPackages=[]

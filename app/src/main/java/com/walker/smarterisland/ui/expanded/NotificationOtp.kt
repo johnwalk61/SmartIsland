@@ -39,6 +39,7 @@ import com.walker.smarterisland.model.IslandNotification
 import com.walker.smarterisland.model.IslandNotificationAction
 import com.walker.smarterisland.model.OtpChip
 import com.walker.smarterisland.ui.bounceClick
+import com.walker.smarterisland.util.CodeClipboard
 import com.walker.smarterisland.util.runCatchingLogged
 import com.walker.smarterisland.ui.IslandText as Text
 
@@ -95,17 +96,4 @@ private fun OtpChip.action(): IslandNotificationAction? = when (this) {
 }
 
 /** Puts the code on the clipboard, marked sensitive so the keyboard and the copy preview do not show it. */
-private fun copyCode(context: Context, code: String): Boolean =
-    runCatchingLogged("OtpCopy", "Code could not be copied") {
-        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = ClipData.newPlainText("One-time code", code)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
-        }
-        clipboard.setPrimaryClip(clip)
-        // Android 13 and later confirm a copy themselves
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            Toast.makeText(context, R.string.otp_copied, Toast.LENGTH_SHORT).show()
-        }
-        true
-    } ?: false
+private fun copyCode(context: Context, code: String): Boolean = CodeClipboard.copy(context, code)

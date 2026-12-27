@@ -184,9 +184,10 @@ class OtpCodesTest {
         text: String,
         vararg actions: IslandNotificationAction,
         mode: IslandMode = IslandMode.Notification,
-        system: IslandNotificationAction? = null
+        system: IslandNotificationAction? = null,
+        pkg: String = "pkg"
     ) = IslandNotification(
-        packageName = "pkg", appName = "Messages", title = "Bank", text = text, timeMillis = 0L,
+        packageName = pkg, appName = "Messages", title = "Bank", text = text, timeMillis = 0L,
         actionIntents = actions.toList(), mode = mode, systemCopyAction = system
     )
 
@@ -261,6 +262,32 @@ class OtpCodesTest {
         assertSame(androidActionApp, (OtpCodes.chipFor(card("Your OTP is 483920", androidActionApp, system = system)) as OtpChip.AppAction).action)
 
         assertNull(OtpCodes.chipFor(card("Your OTP is 483920", action("Copy code")), enabled = false))
+    }
+
+    @Test
+    fun autoCopyOnlyForMessageAndEmailApps() {
+        val sms = card("Your OTP is 483920", pkg = "com.google.android.apps.messaging")
+        assertEquals("483920", OtpCodes.autoCopyCodeFor(sms, enabled = true))
+        val mms = card("Your OTP is 483920", pkg = "com.android.mms")
+        assertEquals("483920", OtpCodes.autoCopyCodeFor(mms, enabled = true))
+        val email = card("Your verification code is 483920", pkg = "com.google.android.gm")
+        assertEquals("483920", OtpCodes.autoCopyCodeFor(email, enabled = true))
+
+        // Not a messaging/email app, switch off, the app's own copy button, or no code in the text: no auto-copy.
+        assertNull(OtpCodes.autoCopyCodeFor(card("Your OTP is 483920", pkg = "com.example.bank"), enabled = true))
+        assertNull(OtpCodes.autoCopyCodeFor(sms, enabled = false))
+        assertNull(
+            OtpCodes.autoCopyCodeFor(
+                card("Your OTP is 483920", action("Copy code"), pkg = "com.google.android.apps.messaging"),
+                enabled = true
+            )
+        )
+        assertNull(
+            OtpCodes.autoCopyCodeFor(
+                card("Just a chat message", pkg = "com.google.android.apps.messaging"),
+                enabled = true
+            )
+        )
     }
 }
 
