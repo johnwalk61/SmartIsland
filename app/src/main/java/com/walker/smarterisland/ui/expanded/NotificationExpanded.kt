@@ -76,7 +76,7 @@ import kotlinx.coroutines.delay
 import com.walker.smarterisland.ui.IslandText as Text
 
 // Anything longer scrolls inside it
-internal val EXPANDED_TEXT_MAX_HEIGHT = 150.dp
+internal val EXPANDED_TEXT_MAX_HEIGHT = 230.dp
 
 /** 1 row of link or suggested-reply chips under the text. */
 internal val NOTIFICATION_CHIP_HEIGHT = 30.dp

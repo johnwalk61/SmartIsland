@@ -182,8 +182,8 @@ internal class PagerHeight(
     val targetHeight: Dp
 )
 
-/** The tallest height the shell is aimed at: the torch card's maximum, the other cards stay under 260 dp. */
-private val PAGER_TARGET_MAX_HEIGHT = maxOf(260.dp, TorchCardSize.MAX_HEIGHT_DP.dp)
+/** The tallest height the shell is aimed at: the tallest card (notification or torch), so nothing is cut short. */
+private val PAGER_TARGET_MAX_HEIGHT = maxOf(NOTIFICATION_CARD_MAX_HEIGHT, TorchCardSize.MAX_HEIGHT_DP.dp)
 
 @Composable
 internal fun rememberPagerHeight(

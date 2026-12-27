@@ -182,20 +182,20 @@ internal enum class CompactNotificationShape { MiniPill, Circle }
 
 internal fun defaultEstimatedHeightForMode(mode: IslandMode?): Dp {
     return when (mode) {
-        IslandMode.Music -> 175.dp
-        IslandMode.Notification -> 135.dp
+        IslandMode.Music -> 220.dp
+        IslandMode.Notification -> 210.dp
         IslandMode.IncomingCall -> 115.dp
         IslandMode.CallEnded -> 132.dp
         IslandMode.Battery -> BATTERY_EXPANDED_HEIGHT
-        IslandMode.LiveActivity -> 180.dp
+        IslandMode.LiveActivity -> 210.dp
         IslandMode.Navigation -> NAVIGATION_EXPANDED_HEIGHT
-        IslandMode.DownloadUpload -> 146.dp
-        IslandMode.Hotspot -> 125.dp
+        IslandMode.DownloadUpload -> 180.dp
+        IslandMode.Hotspot -> 160.dp
         // the ring glance cards (timer, stopwatch, Bluetooth) are 94 dp
         IslandMode.Bluetooth, IslandMode.Timer, IslandMode.Stopwatch -> RING_GLANCE_HEIGHT
         IslandMode.Flashlight -> TorchCardSize.ESTIMATE_HEIGHT_DP.dp
         IslandMode.Volume -> VOLUME_EXPANDED_HEIGHT
-        IslandMode.ScreenRecording, IslandMode.AudioRecording -> 115.dp
+        IslandMode.ScreenRecording, IslandMode.AudioRecording -> 150.dp
         IslandMode.Empty, null -> 135.dp
     }
 }

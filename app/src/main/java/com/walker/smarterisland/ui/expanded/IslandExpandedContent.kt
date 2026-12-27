@@ -218,7 +218,7 @@ private fun EmptyAppsIsland(
             .onSizeChanged {
                 val measuredHeight = with(density) { it.height.toDp() }
                 if (measuredHeight > 0.dp) {
-                    val clamped = measuredHeight.coerceIn(80.dp, 260.dp)
+                    val clamped = measuredHeight.coerceIn(80.dp, 420.dp)
                     onHeightMeasured(clamped)
                 }
             }
@@ -376,19 +376,19 @@ internal fun clampCardHeightForMode(mode: IslandMode?, height: Dp): Dp = when (m
     IslandMode.IncomingCall -> height.coerceIn(72.dp, 125.dp)
     IslandMode.CallEnded -> height.coerceIn(84.dp, 145.dp)
     IslandMode.Notification -> height.coerceIn(95.dp, NOTIFICATION_CARD_MAX_HEIGHT)
-    IslandMode.Music -> height.coerceIn(115.dp, 232.dp)
-    IslandMode.LiveActivity -> height.coerceIn(140.dp, 205.dp)
+    IslandMode.Music -> height.coerceIn(115.dp, 300.dp)
+    IslandMode.LiveActivity -> height.coerceIn(140.dp, 260.dp)
     IslandMode.Navigation -> height.coerceIn(NAVIGATION_EXPANDED_HEIGHT, NAVIGATION_EXPANDED_HEIGHT + 20.dp)
-    IslandMode.DownloadUpload -> height.coerceIn(120.dp, 195.dp)
-    IslandMode.Hotspot -> height.coerceIn(100.dp, 195.dp)
-    IslandMode.Bluetooth -> height.coerceIn(72.dp, 130.dp)
+    IslandMode.DownloadUpload -> height.coerceIn(120.dp, 240.dp)
+    IslandMode.Hotspot -> height.coerceIn(100.dp, 240.dp)
+    IslandMode.Bluetooth -> height.coerceIn(72.dp, 180.dp)
     IslandMode.Flashlight -> height.coerceIn(TorchCardSize.SHORT_SCREEN_MIN_HEIGHT_DP.dp, TorchCardSize.MAX_HEIGHT_DP.dp)
-    IslandMode.ScreenRecording -> height.coerceIn(72.dp, 130.dp)
-    IslandMode.AudioRecording -> height.coerceIn(72.dp, 130.dp)
-    IslandMode.Timer -> height.coerceIn(72.dp, 130.dp)
-    IslandMode.Stopwatch -> height.coerceIn(72.dp, 130.dp)
-    IslandMode.Volume -> height.coerceIn(72.dp, 148.dp)
-    else -> height.coerceIn(80.dp, 160.dp)
+    IslandMode.ScreenRecording -> height.coerceIn(72.dp, 180.dp)
+    IslandMode.AudioRecording -> height.coerceIn(72.dp, 180.dp)
+    IslandMode.Timer -> height.coerceIn(72.dp, 180.dp)
+    IslandMode.Stopwatch -> height.coerceIn(72.dp, 180.dp)
+    IslandMode.Volume -> height.coerceIn(72.dp, 190.dp)
+    else -> height.coerceIn(80.dp, 220.dp)
 }
 
 internal fun cardAccentColor(notification: IslandNotification, settings: SmartIslandSettings): Color =
