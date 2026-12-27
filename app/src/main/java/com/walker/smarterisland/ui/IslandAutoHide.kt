@@ -77,6 +77,8 @@ internal fun keepsPillVisible(notifications: List<IslandNotification>): Boolean 
             !n.recordingPaused
         IslandMode.DownloadUpload -> n.transferState == TransferState.ACTIVE
         IslandMode.IncomingCall -> true
+        // Hotspot on is a state, not a momentary event: the pill stays as its indicator until it is turned off.
+        IslandMode.Hotspot -> true
         // Playing media stays, a refresh or the next track must not restart the auto-hide
         IslandMode.Music -> n.mediaIsPlaying
         else -> false

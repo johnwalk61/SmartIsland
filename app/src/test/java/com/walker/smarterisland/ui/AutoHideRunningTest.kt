@@ -37,7 +37,8 @@ class AutoHideRunningTest {
         }
 
         assertTrue(keepsPillVisible(listOf(card(IslandMode.IncomingCall))))
-        listOf(IslandMode.Notification, IslandMode.Music, IslandMode.Battery, IslandMode.Hotspot, IslandMode.Bluetooth).forEach {
+        assertTrue(keepsPillVisible(listOf(card(IslandMode.Hotspot))))
+        listOf(IslandMode.Notification, IslandMode.Music, IslandMode.Battery, IslandMode.Bluetooth).forEach {
             assertFalse(it.name, keepsPillVisible(listOf(card(it))))
         }
         assertFalse(keepsPillVisible(emptyList()))

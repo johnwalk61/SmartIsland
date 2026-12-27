@@ -207,7 +207,7 @@ class IslandViewModelIdleTest : IslandViewModelTestBase() {
     )
 
     @Test
-    fun selfArrivedLiveIdlesOut() = runTest {
+    fun selfArrivedHotspotStaysVisibleWhileOn() = runTest {
         val (viewModel, notifRepo) = newViewModel()
         notifRepo.postNotification(hotspot())
         testDispatcher.scheduler.runCurrent()
@@ -219,15 +219,14 @@ class IslandViewModelIdleTest : IslandViewModelTestBase() {
         testDispatcher.scheduler.runCurrent()
         assertEquals(1, viewModel.visibleNotifications.value.size)
 
+        // Hotspot is a running state, not a momentary event: the idle timeout must not put it away,
+        // so the pill keeps showing it as an indicator for as long as the hotspot stays on.
         testDispatcher.scheduler.advanceTimeBy(IslandTimings.STATIC_IDLE_TIMEOUT_MS + IslandCardFeed.IDLE_TIMER_EXTRA_MS)
         testDispatcher.scheduler.runCurrent()
-        assertTrue(viewModel.visibleNotifications.value.isEmpty())
-        assertTrue(viewModel.hasIdleStoredCards.value)
-        // it is only put away: still in the repository
-        assertEquals(1, notifRepo.notifications.value.size)
-        viewModel.revealIdleCards()
-        testDispatcher.scheduler.runCurrent()
         assertEquals(1, viewModel.visibleNotifications.value.size)
+        assertFalse(viewModel.hasIdleStoredCards.value)
+        assertEquals(1, notifRepo.notifications.value.size)
+
         testDispatcher.scheduler.advanceTimeBy(60_000L)
         testDispatcher.scheduler.runCurrent()
         assertEquals(1, viewModel.visibleNotifications.value.size)
