@@ -155,6 +155,7 @@ internal fun IdleWidgetIslandContent(
                 IdleWidgetKind.NetSpeed -> SpeedIslandBody(shown)
                 IdleWidgetKind.Notifications -> NotificationsIslandBody(shown)
                 IdleWidgetKind.Modes -> ModesIslandBody(shown)
+                IdleWidgetKind.House -> HouseIslandBody(shown)
                 IdleWidgetKind.LiveClock -> ClockIslandBody(shown)
                 IdleWidgetKind.Clock, IdleWidgetKind.DayMoments -> Unit
             }
@@ -386,7 +387,8 @@ private fun idleSwipeHook(
                     nowMs = System.currentTimeMillis(),
                     hasWeather = data.weather != null,
                     notificationCount = data.notificationSummary.total,
-                    modeActive = data.mode.active
+                    modeActive = data.mode.active,
+                    houseReady = data.house != null
                 )
             }
         } else {
@@ -444,7 +446,7 @@ private fun rememberLedConfig(settings: SmartIslandSettings): LedTickConfig? =
 
 private val NEEDS_CONTENT_KINDS = setOf(
     IdleWidgetKind.Clock, IdleWidgetKind.DayMoments, IdleWidgetKind.Battery, IdleWidgetKind.Notifications,
-        IdleWidgetKind.Modes
+        IdleWidgetKind.Modes, IdleWidgetKind.House
 )
 
 private fun isAvailable(
@@ -458,6 +460,7 @@ private fun isAvailable(
     IdleWidgetKind.Clock, IdleWidgetKind.DayMoments -> false
     IdleWidgetKind.Notifications -> data.notificationSummary.total > 0
     IdleWidgetKind.Modes -> data.mode.active
+    IdleWidgetKind.House -> data.house != null
     IdleWidgetKind.NextAlarm -> System.currentTimeMillis().let { now ->
         if (hideFarAlarm) WidgetIslandContent.alarmInWindow(data.nextAlarmMs, now) else data.nextAlarmMs > now
     }

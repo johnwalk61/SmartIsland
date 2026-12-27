@@ -27,7 +27,8 @@ object WidgetIslandContent {
         nowMs: Long,
         hasWeather: Boolean,
         notificationCount: Int = 0,
-        modeActive: Boolean = false
+        modeActive: Boolean = false,
+        houseReady: Boolean = false
     ): Boolean = when (kind) {
         IdleWidgetKind.Clock, IdleWidgetKind.DayMoments -> false
         IdleWidgetKind.Date, IdleWidgetKind.NetSpeed, IdleWidgetKind.LiveClock -> true
@@ -36,6 +37,7 @@ object WidgetIslandContent {
         IdleWidgetKind.NextAlarm -> nextAlarmMs > nowMs
         IdleWidgetKind.Notifications -> notificationCount > 0
         IdleWidgetKind.Modes -> modeActive
+        IdleWidgetKind.House -> houseReady
     }
 
     fun alarmInWindow(nextAlarmMs: Long, nowMs: Long): Boolean =

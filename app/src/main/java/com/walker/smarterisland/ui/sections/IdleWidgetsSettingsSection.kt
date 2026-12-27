@@ -62,6 +62,7 @@ import com.walker.smarterisland.ui.components.InfoDescriptionButton
 import com.walker.smarterisland.ui.glass.Switch
 import com.walker.smarterisland.ui.search.searchAnchor
 import com.walker.smarterisland.util.DndModeReader
+import com.walker.smarterisland.util.WalkerInfoHouse
 import com.walker.smarterisland.util.runCatchingLogged
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -362,6 +363,9 @@ private fun IdleSelectOptions(
             checked = settings.idleAlarmHideBeyond12h,
             onCheckedChange = { scope.launch { repository.setIdleAlarmHideBeyond12h(it) } }
         )
+    }
+    if (IdleWidgetKind.House in selected && !WalkerInfoHouse.isInstalled(context)) {
+        SettingsDescription(stringResource(R.string.idle_house_not_installed))
     }
     if (IdleWidgetKind.Modes in selected && !dndAccess) {
         SettingsDescription(stringResource(R.string.idle_modes_access_desc))

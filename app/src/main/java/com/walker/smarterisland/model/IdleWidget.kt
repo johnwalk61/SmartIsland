@@ -25,7 +25,9 @@ enum class IdleWidgetKind(override val id: String) : StableId {
      */
     DayMoments("daymoments"),
     Notifications("notifications"),
-    Modes("modes");
+    Modes("modes"),
+    /** Walker Info house checklist (smoke, doors, water): home glyph, secured/to-check text. */
+    House("house");
 
     companion object {
         fun fromId(id: String?): IdleWidgetKind? = enumByIdOrNull(id)

@@ -37,6 +37,7 @@ import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryFull
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.CalendarToday
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Notifications
@@ -120,6 +121,8 @@ internal fun IdleWidgetIcon(kind: IdleWidgetKind, frame: IdleWidgetFrame, size: 
             if (data.speedIsUpload) Icons.Rounded.ArrowUpward to ORANGE else Icons.Rounded.ArrowDownward to SKY
         IdleWidgetKind.Notifications -> Icons.Rounded.Notifications to SOFT_WHITE
         IdleWidgetKind.Modes -> modeFallbackIcon(data.mode.kind) to SOFT_WHITE
+        IdleWidgetKind.House -> Icons.Rounded.Home to
+            if (data.house?.anyDanger == true) RED else SOFT_WHITE
     }
     val snapshot = data.weather
     if (kind == IdleWidgetKind.Weather && snapshot != null) {
@@ -377,8 +380,21 @@ internal fun IdleWidgetValue(kind: IdleWidgetKind, frame: IdleWidgetFrame, compa
             color = if (data.speedIsUpload) ORANGE else SKY
         }
         IdleWidgetKind.Notifications -> text = NotificationCounts.badgeText(data.notificationSummary.total)
-        // The small circle has no room for a name, so the mode's glyph is drawn instead ([IdleWidgetCompact])
+                // The small circle has no room for a name, so the mode's glyph is drawn instead ([IdleWidgetCompact])
         IdleWidgetKind.Modes -> text = ""
+        IdleWidgetKind.House -> {
+            val house = data.house
+            text = when {
+                house == null -> "--"
+                compact -> if (house.toCheck == 0) "✓" else "${house.toCheck}"
+                else -> house.summaryText()
+            }
+            color = when {
+                house?.anyDanger == true -> RED
+                (house?.toCheck ?: 0) > 0 -> ORANGE
+                else -> Color.White
+            }
+        }
     }
     if (monochrome) color = Color.White
     val size = if (!compact) (11f * frame.glyphScale).sp else when (kind) {

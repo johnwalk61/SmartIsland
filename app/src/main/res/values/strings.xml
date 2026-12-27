@@ -694,6 +694,9 @@
     <string name="idle_widget_notifications_desc">Unread messages and mail as a number. Tap for each app\'s count. Skipped when none.</string>
     <string name="idle_widget_modes_title">Do Not Disturb / mode</string>
     <string name="idle_widget_modes_desc">Active mode (Do Not Disturb, Bedtime, Driving, …) as an icon; tap for its name. Telling modes apart needs Do Not Disturb access (Android 15+).</string>
+    <string name="idle_widget_house_title">House checklist</string>
+    <string name="idle_widget_house_desc">Walker Info house checklist: smoke &amp; CO, doors &amp; locks and water &amp; leaks. Shows Secured, or how many groups need checking; tap for details.</string>
+    <string name="idle_house_not_installed">Walker Info is not installed, so the house checklist has nothing to show.</string>
     <string name="idle_modes_access_desc">To show mode names like Bedtime or Driving (Android 15+), allow Smarter Island under Do Not Disturb access. It only reads the mode.</string>
     <string name="idle_modes_access_button">Grant Do Not Disturb access</string>
     <string name="idle_widgets_seconds">%1$d s</string>

@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -213,7 +214,7 @@ private fun IdleWidgetSlotBody(kind: IdleWidgetKind, frame: IdleWidgetFrame, rig
         IdleWidgetKind.Date -> {
             val locale = Locale.getDefault()
             val text = remember(data.nowMs, locale, right) {
-                SimpleDateFormat(if (right) IdleSlots.MONTH_PATTERN else IdleSlots.DAY_PATTERN, locale)
+                SimpleDateFormat(if (right) IdleSlots.DAY_PATTERN else IdleSlots.MONTH_PATTERN, locale)
                     .format(Date(data.nowMs))
             }
             SlotText(text, frame)
@@ -273,8 +274,33 @@ private fun IdleWidgetSlotBody(kind: IdleWidgetKind, frame: IdleWidgetFrame, rig
         IdleWidgetKind.Notifications -> if (right) NotificationCountText(frame) else NotificationTopAppGlyph(frame)
         IdleWidgetKind.LiveClock -> ClockTimeText(frame, right)
         IdleWidgetKind.Modes -> if (!right) ModeGlyph(frame)
+        IdleWidgetKind.House -> HouseSlot(frame, right)
         else -> if (right) IdleWidgetValue(kind, frame, compact = false, monochrome = true) else IdleWidgetIcon(kind,
             frame)
+    }
+}
+
+@Composable
+private fun HouseSlot(frame: IdleWidgetFrame, right: Boolean) {
+    val house = frame.data.house
+    if (right) {
+        val text = house?.summaryText() ?: "--"
+        VerticalTick(target = text, towardsDown = false, lagMs = IdleSlots.STAGGER_MS,
+            animate = frame.tickAnimates) { shown -> SlotText(shown, frame) }
+    } else {
+        val danger = house?.anyDanger == true
+        val toCheck = house?.toCheck ?: 0
+        Icon(
+            imageVector = Icons.Rounded.Home,
+            contentDescription = null,
+            tint = when {
+                house == null -> Color.White
+                danger -> Color(0xFFFF453A)
+                toCheck > 0 -> Color(0xFFFF9F0A)
+                else -> Color.White
+            },
+            modifier = Modifier.size((15f * frame.glyphScale).dp)
+        )
     }
 }
 

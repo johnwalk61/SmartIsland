@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import com.walker.smarterisland.model.CityResult
 import com.walker.smarterisland.model.DailyUsage
+import com.walker.smarterisland.model.HouseChecklist
 import com.walker.smarterisland.model.IdleWidgetKind
 import com.walker.smarterisland.model.ModeStatus
 import com.walker.smarterisland.model.NetConnection
@@ -134,6 +135,10 @@ class IdleWidgetData internal constructor() {
     var mode by mutableStateOf(ModeStatus.Off)
         internal set
 
+    /** Walker Info house checklist, null until read (or when Walker Info has no house data). */
+    var house by mutableStateOf<HouseChecklist?>(null)
+        internal set
+
     companion object {
         const val NO_TEMPERATURE = Int.MIN_VALUE
     }
@@ -159,6 +164,7 @@ fun rememberIdleWidgetData(
         (allowNetwork || weather.provider == WeatherConfig.PROVIDER_WALKER_CLIMATE)
     val wantsNotifications = active && IdleWidgetKind.Notifications in kinds
     val wantsMode = active && IdleWidgetKind.Modes in kinds
+    val wantsHouse = active && IdleWidgetKind.House in kinds
 
     NotificationSummaryEffect(data, wantsNotifications)
     ModeEffects(context, data, wantsMode)
@@ -166,7 +172,21 @@ fun rememberIdleWidgetData(
     CalendarEffect(context, data, wantsCalendar = active && IdleWidgetKind.Date in kinds)
     NetSpeedEffect(context, data, wantsSpeed)
     WeatherEffect(context, data, wantsWeather, wantsWind, weather)
+    HouseEffect(context, data, wantsHouse)
     return data
+}
+
+@Composable
+@NonRestartableComposable
+private fun HouseEffect(context: Context, data: IdleWidgetData, wantsHouse: Boolean) {
+    LaunchedEffect(wantsHouse) {
+        if (!wantsHouse) return@LaunchedEffect
+        while (true) {
+            val fresh = withContext(Dispatchers.IO) { WalkerInfoHouse.fetch(context) }
+            if (fresh != null) data.house = fresh
+            delay(5 * 60_000L)
+        }
+    }
 }
 
 @Composable

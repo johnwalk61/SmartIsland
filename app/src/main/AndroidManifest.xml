@@ -54,6 +54,8 @@
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- Walker Climate's exported weather (its provider defines this permission). -->
     <uses-permission android:name="com.walker.walkerclimate.permission.READ_WEATHER" />
+    <!-- Walker Info's exported house checklist (normal-level permission). -->
+    <uses-permission android:name="com.walker.walkerinfo.permission.READ_DATA" />
 
     <queries>
         <!-- Shizuku check. -->
@@ -64,6 +66,7 @@
         <package android:name="com.android.settings" />
         <!-- Walker Climate weather provider. -->
         <package android:name="com.walker.walkerclimate" />
+        <package android:name="com.walker.walkerinfo" />
         <!-- Clock app, for the Timer utility. -->
         <intent>
             <action android:name="android.intent.action.SHOW_TIMERS" />

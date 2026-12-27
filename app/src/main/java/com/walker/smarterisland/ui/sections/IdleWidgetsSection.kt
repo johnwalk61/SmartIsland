@@ -26,6 +26,7 @@ import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Speed
@@ -233,6 +234,7 @@ internal fun kindIcon(kind: IdleWidgetKind): ImageVector = when (kind) {
     IdleWidgetKind.DayMoments -> Icons.Rounded.WbTwilight
     IdleWidgetKind.Notifications -> Icons.Rounded.Notifications
     IdleWidgetKind.Modes -> Icons.Rounded.DoNotDisturbOn
+    IdleWidgetKind.House -> Icons.Rounded.Home
 }
 
 internal fun kindTint(kind: IdleWidgetKind): Color = when (kind) {
@@ -247,6 +249,7 @@ internal fun kindTint(kind: IdleWidgetKind): Color = when (kind) {
     IdleWidgetKind.DayMoments -> Color(0xFFFB923C)
     IdleWidgetKind.Notifications -> Color(0xFF3B82F6)
     IdleWidgetKind.Modes -> Color(0xFF8B5CF6)
+    IdleWidgetKind.House -> Color(0xFF34C759)
 }
 
 internal fun kindTitle(kind: IdleWidgetKind): Int = when (kind) {
@@ -261,6 +264,7 @@ internal fun kindTitle(kind: IdleWidgetKind): Int = when (kind) {
     IdleWidgetKind.DayMoments -> R.string.idle_widget_daymoments_title
     IdleWidgetKind.Notifications -> R.string.idle_widget_notifications_title
     IdleWidgetKind.Modes -> R.string.idle_widget_modes_title
+    IdleWidgetKind.House -> R.string.idle_widget_house_title
 }
 
 internal fun kindDesc(kind: IdleWidgetKind): Int = when (kind) {
@@ -275,6 +279,7 @@ internal fun kindDesc(kind: IdleWidgetKind): Int = when (kind) {
     IdleWidgetKind.DayMoments -> R.string.idle_widget_daymoments_desc
     IdleWidgetKind.Notifications -> R.string.idle_widget_notifications_desc
     IdleWidgetKind.Modes -> R.string.idle_widget_modes_desc
+    IdleWidgetKind.House -> R.string.idle_widget_house_desc
 }
 
 @Composable

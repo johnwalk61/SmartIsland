@@ -497,6 +497,41 @@ internal fun AppIcon(packageName: String, size: Dp = 16.dp) {
 }
 
 @Composable
+internal fun HouseIslandBody(frame: IdleWidgetFrame) {
+    val house = frame.data.house
+    Column(
+        modifier = Modifier.fillMaxSize().padding(vertical = 10.dp, horizontal = 4.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        if (house == null) {
+            Text(text = "House checklist unavailable", color = SOFT_WHITE, fontSize = 11.sp, maxLines = 1)
+        } else {
+            house.rows.forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(24.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = if (row.isBad) "⚠" else "✓",
+                        color = if (row.severity == 2) Color(0xFFFF453A) else Color.White,
+                        fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = row.label, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            text = row.badName?.let { "$it: ${row.badLabel}" } ?: row.okDetail,
+                            color = SOFT_WHITE, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 internal fun ModesIslandBody(frame: IdleWidgetFrame) {
     val mode = frame.data.mode
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
