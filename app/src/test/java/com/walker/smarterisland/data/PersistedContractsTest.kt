@@ -108,12 +108,12 @@ class PersistedContractsTest {
             "util/ShizukuManager.kt",
             mapOf("SETUP_PREFS" to "shizuku_setup", "SETUP_SCOPE_KEY" to "scope")
         )
-        assertConstants("util/AppLogRecorder.kt", mapOf("STATE_PREFS" to "smartisland_log_state"))
+        assertConstants("util/AppLogRecorder.kt", mapOf("STATE_PREFS" to "smarterisland_log_state"))
         assertTrue(
             File("$mainSource/util/NetUsageStore.kt").readText().contains("""getSharedPreferences("net_usage"""")
         )
 
-        assertConstants("util/AppLogRecorder.kt", mapOf("LOG_FILE_NAME" to "smartisland_debug_log.txt"))
+        assertConstants("util/AppLogRecorder.kt", mapOf("LOG_FILE_NAME" to "smarterisland_debug_log.txt"))
         assertConstants("util/CustomFonts.kt", mapOf("DIR" to "fonts"))
     }
 

@@ -184,7 +184,7 @@ fun SmartIslandSettings.portraitCameraWidthDp(state: OrientationState): Float = 
 
 fun SmartIslandSettings.contentPillWidthDp(screenWidthDp: Float): Float {
     if (contentPillSameAsIdle) return width
-    val room = if (screenWidthDp > 0f) (screenWidthDp - 2f * CONTENT_PILL_SCREEN_MARGIN_DP)
+    val room = if (screenWidthDp > 0f) (screenWidthDp * MAX_CONTENT_PILL_SCREEN_FRACTION)
         .coerceAtLeast(width) else Float.MAX_VALUE
     val percent = if (contentPillWidthPercent.isNaN()) SmartIslandSettings.DEFAULT_CONTENT_PILL_PERCENT
     else contentPillWidthPercent.coerceIn(SmartIslandSettings.MIN_CONTENT_PILL_PERCENT,
@@ -197,12 +197,13 @@ fun SmartIslandSettings.landscapeContentWidthDp(screenWidthDp: Float): Float {
     val percent = if (contentPillWidthPercentLandscape.isNaN()) SmartIslandSettings.DEFAULT_CONTENT_PILL_PERCENT
     else contentPillWidthPercentLandscape.coerceIn(SmartIslandSettings.MIN_CONTENT_PILL_PERCENT,
         SmartIslandSettings.MAX_CONTENT_PILL_PERCENT)
-    val room = if (screenWidthDp > 0f) (screenWidthDp - 2f * CONTENT_PILL_SCREEN_MARGIN_DP)
+    val room = if (screenWidthDp > 0f) (screenWidthDp * MAX_CONTENT_PILL_SCREEN_FRACTION)
         .coerceAtLeast(landscapeWidth) else Float.MAX_VALUE
     return (landscapeWidth * percent / 100f).coerceAtMost(room).coerceAtLeast(landscapeWidth)
 }
 
-private const val CONTENT_PILL_SCREEN_MARGIN_DP = 24f
+/** The active pill may stretch to at most this fraction of the screen width. */
+private const val MAX_CONTENT_PILL_SCREEN_FRACTION = 0.90f
 
 fun SmartIslandSettings.landscapeCameraSide(state: OrientationState): String =
     when (mirrorLandscapeSide(landscapeCirclePosition, state.reversed)) {

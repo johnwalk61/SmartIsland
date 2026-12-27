@@ -122,7 +122,7 @@ class ContentPillWidthTest {
         assertEquals(100f, fixed.forOrientation(portrait, hasContent = true).width, 1e-3f)
 
         val capped = SmartIslandSettings.Default.copy(width = 200f, contentPillSameAsIdle = false, contentPillWidthPercent = 250f)
-        assertEquals(352f, capped.forOrientation(portrait, hasContent = true).width, 1e-3f)
+        assertEquals(360f, capped.forOrientation(portrait, hasContent = true).width, 1e-3f)
     }
 }
 

@@ -163,7 +163,7 @@ class ContentPillWidthTest {
         assertEquals(112f, idle.contentPillWidthDp(392f), 0.001f)
 
         val big = SmartIslandSettings.Default.copy(width = 170f, contentPillWidthPercent = 250f)
-        assertEquals(392f - 48f, big.contentPillWidthDp(392f), 0.001f)
+        assertEquals(392f * 0.9f, big.contentPillWidthDp(392f), 0.001f)
         val narrow = SmartIslandSettings.Default.copy(width = 170f, contentPillWidthPercent = 100f)
         assertEquals(170f, narrow.contentPillWidthDp(100f), 0.001f)
 

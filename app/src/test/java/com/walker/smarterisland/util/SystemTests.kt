@@ -1050,8 +1050,8 @@ class StatusBarReapplierTest {
         )
 
         assertFalse(check())
-        assertFalse(check(expanded = true))
-        assertFalse(check(expanded = true, pulseBusy = true, contentWidthDp = 160f))
+        assertTrue(check(expanded = true))
+        assertTrue(check(expanded = true, pulseBusy = true, contentWidthDp = 160f))
         assertTrue(check(pulseBusy = true))
         assertTrue(check(secondaryApart = true))
         assertTrue(check(contentWidthDp = 140f))

@@ -97,8 +97,12 @@ object DynamicStatusBarRules {
         contentWidthDp: Float,
         baseWidthDp: Float
     ): Boolean {
-        if (!islandEnabled || suppressed || expanded || appsLauncherOpen || widgetIslandOpen) return false
-        return faceIdActive ||
+        if (!islandEnabled || suppressed) return false
+        // Walker Island parity: icons also clear while the island is open, not just while the collapsed pill is wide.
+        return expanded ||
+            appsLauncherOpen ||
+            widgetIslandOpen ||
+            faceIdActive ||
             secondaryApart ||
             pulseBusy ||
             tickHold ||

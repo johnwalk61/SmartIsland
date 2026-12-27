@@ -544,7 +544,7 @@ data class SmartIslandSettings(
         const val BACKUP_FORMAT_VERSION = 2
 
         const val MIN_CONTENT_PILL_PERCENT = 100f
-        const val MAX_CONTENT_PILL_PERCENT = 250f
+        const val MAX_CONTENT_PILL_PERCENT = 600f
         const val DEFAULT_CONTENT_PILL_PERCENT = 110f
         const val MIN_WIDTH = 76f
         const val MAX_WIDTH = 180f

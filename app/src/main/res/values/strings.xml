@@ -1147,7 +1147,7 @@
     <!-- Dynamic status bar hiding (Beta) -->
     <string name="status_bar_dynamic_title">Dynamic icon hiding</string>
     <string name="status_bar_dynamic_beta_badge">BETA</string>
-    <string name="status_bar_dynamic_desc">Hide icons only while Smarter Island is wide. Icons stay visible when cards open below it.</string>
+    <string name="status_bar_dynamic_desc">Hide icons while Smarter Island is wide or open. Icons return when it settles back to its idle pill.</string>
     <string name="status_bar_dynamic_beta_warning">Beta: Quickly hiding and showing icons can cause status bar icons to flicker or become unstable, and may cause lag on some phones.</string>
 
     <!-- Notification auto-clear and in-pill icon sizing -->
