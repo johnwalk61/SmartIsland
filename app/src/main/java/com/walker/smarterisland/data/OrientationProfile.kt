@@ -206,7 +206,7 @@ fun SmartIslandSettings.landscapeContentWidthDp(screenWidthDp: Float): Float {
 }
 
 /** The pill (idle or active) may take at most this fraction of the screen width. */
-private const val MAX_CONTENT_PILL_SCREEN_FRACTION = 0.90f
+private const val MAX_CONTENT_PILL_SCREEN_FRACTION = 0.80f
 
 /** Idle portrait width capped at the screen fraction, so a stored wide width cannot run off-screen on a narrower phone. */
 private fun SmartIslandSettings.cappedToScreen(screenWidthDp: Float): SmartIslandSettings {
