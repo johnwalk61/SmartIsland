@@ -54,13 +54,24 @@ object ShadeDetector {
         when {
             !tall -> false
             titles.lockScreen.matches(title) -> false
-            keyguardLocked -> titles.shade.matches(title)
+            keyguardLocked -> titles.shade.matches(title) || isCompactShadeTitle(title)
             // Some SystemUI builds leave the shade window untitled.
             else -> (w.isActive || w.isFocused) &&
-                (title.isBlank() || titles.shade.matches(title) || SHADE_HOST_TITLES.any { host ->
-                    host.equals(title.substringBefore(',').trim().trimEnd('.'), ignoreCase = true)
-                })
+                (title.isBlank() || titles.shade.matches(title) || isCompactShadeTitle(title) ||
+                    SHADE_HOST_TITLES.any { host ->
+                        host.equals(title.substringBefore(',').trim().trimEnd('.'), ignoreCase = true)
+                    })
         }
+    }
+
+    /**
+     * Newer SystemUI builds (Compose shade) name the window "NotificationShade"/"QuickSettings" with no space, so
+     * compare titles with spaces and separators removed.
+     */
+    private fun isCompactShadeTitle(title: String): Boolean {
+        if (title.isBlank()) return false
+        val compact = title.lowercase().replace(Regex("[\\s_-]"), "")
+        return compact.contains("notificationshade") || compact.contains("quicksettings")
     }
 
     private fun List<String>.matches(title: String): Boolean =

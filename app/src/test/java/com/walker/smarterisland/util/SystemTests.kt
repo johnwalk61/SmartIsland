@@ -455,6 +455,11 @@ class ShadeDetectorTest {
         assertFalse(open())
 
         assertTrue(open(window(title = "Quick settings.", active = true)))
+        // Compose SystemUI names the window without spaces ("NotificationShade").
+        assertTrue(open(window(title = "NotificationShade", active = true)))
+        assertTrue(open(window(title = "QuickSettings", focused = true)))
+        assertTrue(open(window(title = "NotificationShade", active = true), locked = true))
+        assertFalse(open(window(title = "NotificationShade", active = true, bottom = 120)))
         assertTrue(open(window(title = "Status bar", active = true)))
         assertTrue(open(window(title = "Notification panel", focused = true)))
 
